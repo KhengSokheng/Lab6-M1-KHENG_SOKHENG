@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Expense Tracker</string>
+    <string name="dashboard_title">Expense Dashboard</string>
+    <string name="this_month_total">This Month\'s Total</string>
+    <string name="spending_by_category">Spending by Category</string>
+    <string name="recent_expenses">Recent Expenses</string>
+</resources>
