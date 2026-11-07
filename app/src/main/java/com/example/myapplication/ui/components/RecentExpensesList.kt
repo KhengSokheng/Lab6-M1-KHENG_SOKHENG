@@ -9,12 +9,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.myapplication.R
 import com.example.myapplication.data.SampleData
 import com.example.myapplication.model.Expense
+import com.example.myapplication.ui.theme.MyApplicationTheme
 
 /**
  * Composable D3 List View: Displays the header and list of recent expenses.
@@ -23,24 +25,30 @@ import com.example.myapplication.model.Expense
 @Composable
 fun RecentExpensesList(
     expenses: List<Expense>,
-    modifier: Modifier = Modifier
+    onDeleteExpense: (Expense) -> Unit = {},
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     ) {
         Text(
-            text = "RECENT EXPENSES",
+            text = stringResource(id = R.string.recent_expenses),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
-            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+            modifier = Modifier.padding(
+                horizontal = dimensionResource(id = R.dimen.padding_extra_small),
+                vertical = dimensionResource(id = R.dimen.padding_extra_small)
+            ),
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacer_small)))
 
         expenses.forEach { expense ->
-            ExpenseRow(expense = expense)
+            ExpenseRow(
+                expense = expense,
+                onDeleteExpense = onDeleteExpense,
+            )
         }
     }
 }
@@ -48,5 +56,7 @@ fun RecentExpensesList(
 @Preview(showBackground = true)
 @Composable
 fun RecentExpensesListPreview() {
-    RecentExpensesList(expenses = SampleData.sampleExpenses)
+    MyApplicationTheme {
+        RecentExpensesList(expenses = SampleData.sampleExpenses)
+    }
 }

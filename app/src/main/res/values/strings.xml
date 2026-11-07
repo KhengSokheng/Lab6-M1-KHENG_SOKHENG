@@ -1,7 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Expense Tracker</string>
     <string name="dashboard_title">Expense Dashboard</string>
-    <string name="this_month_total">This Month\'s Total</string>
-    <string name="spending_by_category">Spending by Category</string>
-    <string name="recent_expenses">Recent Expenses</string>
+    <string name="this_month_total">THIS MONTH\'S TOTAL</string>
+    <string name="spending_by_category">SPENDING BY CATEGORY</string>
+    <string name="recent_expenses">RECENT EXPENSES</string>
+    <string name="no_expenses_yet">No expenses yet</string>
+    <string name="add_expense">Add Expense</string>
+    <string name="delete_expense">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="expense_deleted">Expense deleted</string>
+    <string name="expense_added">Sample expense added</string>
+    <string name="expense_restored">Expense restored</string>
+    <string name="expenses_count">(%1$d expenses)</string>
+    <string name="amount_format">-$%1$.2f</string>
+    <string name="currency_amount_format">$%1$.2f</string>
+    <string name="category_amount_format">$%1$.2f (%2$.1f%%)</string>
+    <string name="currency_khr_amount_format">%1$.0f KHR</string>
+
+    <!-- Categories -->
+    <string name="category_shopping">Shopping</string>
+    <string name="category_food">Food &amp; Dining</string>
+    <string name="category_utilities">Utilities</string>
+    <string name="category_transportation">Transportation</string>
+    <string name="category_health">Health &amp; Fitness</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_general">General</string>
 </resources>

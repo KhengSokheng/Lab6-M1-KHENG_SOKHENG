@@ -15,13 +15,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.myapplication.R
 import com.example.myapplication.data.SampleData
 import com.example.myapplication.model.Expense
-import java.util.Locale
+import com.example.myapplication.ui.theme.MyApplicationTheme
 
 /**
  * Composable D1: Displays This Month's Total Expenses calculated dynamically.
@@ -29,53 +30,52 @@ import java.util.Locale
 @Composable
 fun TotalExpenseCard(
     expenses: List<Expense>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Dynamically calculate total expense amount
     val totalAmount = expenses.sumOf { it.amount }
-    val currencySymbol = expenses.firstOrNull()?.currency ?: "$"
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(dimensionResource(id = R.dimen.card_corner_radius)),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(id = R.dimen.card_elevation),
+        )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp)
+                .padding(dimensionResource(id = R.dimen.padding_extra_large)),
         ) {
             Text(
-                text = "THIS MONTH'S TOTAL",
+                text = stringResource(id = R.string.this_month_total),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 1.2.sp
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacer_small)))
 
             Row(
-                verticalAlignment = Alignment.Bottom
+                verticalAlignment = Alignment.Bottom,
             ) {
                 Text(
-                    text = String.format(Locale.US, "%s%.2f", currencySymbol, totalAmount),
+                    text = stringResource(id = R.string.currency_amount_format, totalAmount),
                     style = MaterialTheme.typography.headlineLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 36.sp
                 )
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(dimensionResource(id = R.dimen.spacer_small)))
 
                 Text(
-                    text = "(${expenses.size} expenses)",
+                    text = stringResource(id = R.string.expenses_count, expenses.size),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
-                    modifier = Modifier.padding(bottom = 6.dp)
+                    modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_extra_small)),
                 )
             }
         }
@@ -85,5 +85,7 @@ fun TotalExpenseCard(
 @Preview(showBackground = true)
 @Composable
 fun TotalExpenseCardPreview() {
-    TotalExpenseCard(expenses = SampleData.sampleExpenses)
+    MyApplicationTheme {
+        TotalExpenseCard(expenses = SampleData.sampleExpenses)
+    }
 }

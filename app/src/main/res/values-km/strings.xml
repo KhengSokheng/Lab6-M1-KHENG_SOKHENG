@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">កម្មវិធីតាមដានចំណាយ</string>
+    <string name="dashboard_title">ផ្ទាំងគ្រប់គ្រងចំណាយ</string>
+    <string name="this_month_total">ចំណាយសរុបខែនេះ</string>
+    <string name="spending_by_category">ការចំណាយតាមប្រភេទ</string>
+    <string name="recent_expenses">ចំណាយថ្មីៗ</string>
+    <string name="no_expenses_yet">មិនទាន់មានការចំណាយនៅឡើយទេ</string>
+    <string name="add_expense">បន្ថែមការចំណាយ</string>
+    <string name="delete_expense">លុប</string>
+    <string name="undo">ត្រឡប់វិញ</string>
+    <string name="expense_deleted">បានលុបការចំណាយ</string>
+    <string name="expense_added">បានបន្ថែមការចំណាយ</string>
+    <string name="expense_restored">បានស្តារការចំណាយឡើងវិញ</string>
+    <string name="expenses_count">(%1$d ការចំណាយ)</string>
+    <string name="amount_format">-$%1$.2f</string>
+    <string name="currency_amount_format">$%1$.2f</string>
+    <string name="category_amount_format">$%1$.2f (%2$.1f%%)</string>
+    <string name="currency_khr_amount_format">%1$.0f រៀល</string>
+
+    <!-- Categories -->
+    <string name="category_shopping">ទិញទំនិញ</string>
+    <string name="category_food">អាហារ និងភេសជ្ជៈ</string>
+    <string name="category_utilities">ថ្លៃសេវាប្រចាំខែ</string>
+    <string name="category_transportation">ការធ្វើដំណើរ</string>
+    <string name="category_health">សុខភាព និងកាយសម្បទា</string>
+    <string name="category_entertainment">ការកម្សាន្ត</string>
+    <string name="category_general">ទូទៅ</string>
+</resources>

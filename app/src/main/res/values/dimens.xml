@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_extra_small">4dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">12dp</dimen>
+    <dimen name="padding_large">16dp</dimen>
+    <dimen name="padding_extra_large">20dp</dimen>
+
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="row_corner_radius">12dp</dimen>
+    <dimen name="bar_corner_radius">7dp</dimen>
+    <dimen name="badge_corner_radius">4dp</dimen>
+
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_elevation_small">2dp</dimen>
+    <dimen name="row_elevation">1dp</dimen>
+
+    <dimen name="category_badge_size">42dp</dimen>
+    <dimen name="category_bar_height">14dp</dimen>
+    <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="spacer_small">6dp</dimen>
+    <dimen name="spacer_medium">12dp</dimen>
+    <dimen name="spacer_large">16dp</dimen>
+</resources>

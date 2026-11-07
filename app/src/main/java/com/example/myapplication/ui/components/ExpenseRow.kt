@@ -11,76 +11,86 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.myapplication.R
 import com.example.myapplication.data.SampleData
 import com.example.myapplication.model.Expense
+import com.example.myapplication.ui.theme.MyApplicationTheme
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Composable D3 Row: Reusable ExpenseRow component taking an Expense parameter.
- * Displays category, remark, date, and amount for each expense row.
+ * Composable D3 Row: Reusable ExpenseRow component taking an Expense parameter and onDelete callback.
+ * Displays category, remark, date, amount, and a Delete action button.
  */
 @Composable
 fun ExpenseRow(
     expense: Expense,
+    onDeleteExpense: (Expense) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        shape = RoundedCornerShape(12.dp),
+            .padding(vertical = dimensionResource(id = R.dimen.padding_extra_small)),
+        shape = RoundedCornerShape(dimensionResource(id = R.dimen.row_corner_radius)),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(id = R.dimen.row_elevation)
+        )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(dimensionResource(id = R.dimen.padding_medium)),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Category Icon Badge with initials or symbol
+            // Category Icon Badge
             val categoryInitial = expense.category.firstOrNull()?.uppercaseChar() ?: 'E'
-            val badgeColor = getCategoryColor(expense.category)
+            val badgeContainerColor = MaterialTheme.colorScheme.primaryContainer
+            val badgeContentColor = MaterialTheme.colorScheme.onPrimaryContainer
 
             Box(
                 modifier = Modifier
-                    .size(42.dp)
+                    .size(dimensionResource(id = R.dimen.category_badge_size))
                     .clip(CircleShape)
-                    .background(badgeColor.copy(alpha = 0.15f)),
+                    .background(badgeContainerColor),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = categoryInitial.toString(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = badgeColor
+                    color = badgeContentColor
                 )
             }
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(id = R.dimen.spacer_medium)))
 
-            // Details: Category, Date, and Remark
+            // Details: Category, Remark, and Formatted Date
             Column(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = expense.category,
+                    text = getLocalizedCategoryName(expense.category),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -96,43 +106,58 @@ fun ExpenseRow(
                     )
                 }
 
+                val formattedDate = expense.date.format(DateTimeFormatter.ofPattern("MMM dd, yyyy", Locale.US))
                 Text(
-                    text = expense.date,
+                    text = formattedDate,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.outline,
-                    fontSize = 11.sp
+                    color = MaterialTheme.colorScheme.outline
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(id = R.dimen.spacer_small)))
 
             // Amount
             Text(
-                text = String.format(Locale.US, "-%s%.2f", expense.currency, expense.amount),
+                text = stringResource(id = R.string.amount_format, expense.amount),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.error
             )
+
+            // Delete Action Button (D5 requirement)
+            IconButton(
+                onClick = { onDeleteExpense(expense) }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = stringResource(id = R.string.delete_expense),
+                    tint = MaterialTheme.colorScheme.error
+                )
+            }
         }
     }
 }
 
-
-
-private fun getCategoryColor(category: String): Color {
+@Composable
+fun getLocalizedCategoryName(category: String): String {
     return when (category.lowercase()) {
-        "shopping" -> Color(0xFF6750A4)
-        "food & dining", "food" -> Color(0xFF984061)
-        "transportation", "transport" -> Color(0xFF006874)
-        "utilities" -> Color(0xFF705D00)
-        "health & fitness", "health" -> Color(0xFF2E6A4F)
-        "entertainment" -> Color(0xFF8C4A00)
-        else -> Color(0xFF4A6572)
+        "shopping" -> stringResource(id = R.string.category_shopping)
+        "food & dining", "food" -> stringResource(id = R.string.category_food)
+        "utilities" -> stringResource(id = R.string.category_utilities)
+        "transportation", "transport" -> stringResource(id = R.string.category_transportation)
+        "health & fitness", "health" -> stringResource(id = R.string.category_health)
+        "entertainment" -> stringResource(id = R.string.category_entertainment)
+        else -> category
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun ExpenseRowPreview() {
-    ExpenseRow(expense = SampleData.sampleExpenses.first())
+    MyApplicationTheme {
+        ExpenseRow(
+            expense = SampleData.sampleExpenses.first(),
+            onDeleteExpense = {}
+        )
+    }
 }
