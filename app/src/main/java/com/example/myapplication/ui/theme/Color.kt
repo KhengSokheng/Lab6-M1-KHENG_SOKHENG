@@ -2,36 +2,36 @@ package com.example.myapplication.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light Brand Colors
-val BrandPrimaryLight = Color(0xFF6750A4)
+// Bright Vibrant Light Palette
+val BrandPrimaryLight = Color(0xFF635BFF)          // Vivid Electric Indigo
 val BrandOnPrimaryLight = Color(0xFFFFFFFF)
-val BrandPrimaryContainerLight = Color(0xFFEADDFF)
-val BrandOnPrimaryContainerLight = Color(0xFF21005D)
+val BrandPrimaryContainerLight = Color(0xFFE8E5FF) // Light Indigo Tint
+val BrandOnPrimaryContainerLight = Color(0xFF1E0066)
 
-val BrandSecondaryLight = Color(0xFF625B71)
+val BrandSecondaryLight = Color(0xFF00897B)        // Bright Cyan Teal
 val BrandOnSecondaryLight = Color(0xFFFFFFFF)
-val BrandSecondaryContainerLight = Color(0xFFE8DEF8)
-val BrandOnSecondaryContainerLight = Color(0xFF1D192B)
+val BrandSecondaryContainerLight = Color(0xFFE0F2F1)
+val BrandOnSecondaryContainerLight = Color(0xFF003731)
 
-val BrandTertiaryLight = Color(0xFF7D5260)
+val BrandTertiaryLight = Color(0xFFE91E63)         // Vivid Rose Pink
 val BrandOnTertiaryLight = Color(0xFFFFFFFF)
 val BrandTertiaryContainerLight = Color(0xFFFFD8E4)
-val BrandOnTertiaryContainerLight = Color(0xFF31111D)
+val BrandOnTertiaryContainerLight = Color(0xFF3E001D)
 
-// Dark Brand Colors
-val BrandPrimaryDark = Color(0xFFD0BCFF)
-val BrandOnPrimaryDark = Color(0xFF381E72)
-val BrandPrimaryContainerDark = Color(0xFF4F378B)
-val BrandOnPrimaryContainerDark = Color(0xFFEADDFF)
+// Bright Vibrant Dark Palette
+val BrandPrimaryDark = Color(0xFFB8B2FF)           // Glowing Lilac Violet
+val BrandOnPrimaryDark = Color(0xFF28007E)
+val BrandPrimaryContainerDark = Color(0xFF473DC6)  // Bright Deep Indigo
+val BrandOnPrimaryContainerDark = Color(0xFFE8E5FF)
 
-val BrandSecondaryDark = Color(0xFFCCC2DC)
-val BrandOnSecondaryDark = Color(0xFF332D41)
-val BrandSecondaryContainerDark = Color(0xFF4A4458)
-val BrandOnSecondaryContainerDark = Color(0xFFE8DEF8)
+val BrandSecondaryDark = Color(0xFF80CBC4)         // Bright Mint Cyan
+val BrandOnSecondaryDark = Color(0xFF003731)
+val BrandSecondaryContainerDark = Color(0xFF005047)
+val BrandOnSecondaryContainerDark = Color(0xFFE0F2F1)
 
-val BrandTertiaryDark = Color(0xFFEFB8C8)
-val BrandOnTertiaryDark = Color(0xFF492532)
-val BrandTertiaryContainerDark = Color(0xFF633B48)
+val BrandTertiaryDark = Color(0xFFFF80AB)          // Bright Neon Pink
+val BrandOnTertiaryDark = Color(0xFF5C0028)
+val BrandTertiaryContainerDark = Color(0xFF8B0040)
 val BrandOnTertiaryContainerDark = Color(0xFFFFD8E4)
 
 // Legacy alias compatibility

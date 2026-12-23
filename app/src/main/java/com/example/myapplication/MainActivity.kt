@@ -5,18 +5,19 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import com.example.myapplication.data.SampleData
 import com.example.myapplication.model.Expense
 import com.example.myapplication.ui.ExpenseDashboardScreen
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.ui.viewmodel.ExpenseViewModel
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 
 class MainActivity : ComponentActivity() {
 
@@ -24,77 +25,87 @@ class MainActivity : ComponentActivity() {
         private const val TAG = "ExpenseTracker"
     }
 
+    private val viewModel: ExpenseViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate called")
         enableEdgeToEdge()
 
         setContent {
-            MyApplicationTheme {
-                val expenses = remember {
-                    mutableStateListOf<Expense>().apply {
-                        addAll(SampleData.sampleExpenses)
-                    }
-                }
+            MyApplicationTheme(
+                dynamicColor = false
+            ) {
+                val uiState by viewModel.uiState.collectAsState()
                 val snackbarHostState = remember { SnackbarHostState() }
                 val scope = rememberCoroutineScope()
 
-                // Sample categories and remarks to rotate when adding new sample expenses
-                val sampleCategories = remember {
-                    listOf(
-                        "Food & Dining" to "Dinner at local restaurant",
-                        "Shopping" to "New clothing purchase",
-                        "Transportation" to "Gas station refill",
-                        "Utilities" to "Internet service payment",
-                        "Entertainment" to "Movie tickets"
-                    )
-                }
-
-                val onAddExpense: () -> Unit = {
-                    val randomSample = sampleCategories.random()
-                    val newExpense = Expense(
-                        amount = (15..120).random().toDouble(),
-                        currency = "USD",
-                        category = randomSample.first,
-                        date = LocalDate.now(),
-                        remark = randomSample.second
-                    )
-                    expenses.add(0, newExpense)
-                    Log.d(TAG, "Expense added: ${newExpense.category} - $${newExpense.amount}")
-
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            message = getString(R.string.expense_added),
-                            duration = SnackbarDuration.Short
-                        )
-                    }
-                }
-
-                val onDeleteExpense: (Expense) -> Unit = { expense ->
-                    val index = expenses.indexOf(expense)
-                    if (index != -1) {
-                        expenses.removeAt(index)
-                        Log.d(TAG, "Expense deleted: ${expense.category} - $${expense.amount}")
-
-                        scope.launch {
-                            val result = snackbarHostState.showSnackbar(
-                                message = getString(R.string.expense_deleted),
-                                actionLabel = getString(R.string.undo),
-                                duration = SnackbarDuration.Short
-                            )
-                            if (result == SnackbarResult.ActionPerformed) {
-                                val restoreIndex = index.coerceIn(0, expenses.size)
-                                expenses.add(restoreIndex, expense)
-                                Log.d(TAG, "Expense restored (Undo): ${expense.category} - $${expense.amount}")
-                            }
-                        }
-                    }
-                }
-
                 ExpenseDashboardScreen(
-                    expenses = expenses,
-                    onAddExpense = onAddExpense,
-                    onDeleteExpense = onDeleteExpense,
+                    uiState = uiState,
+                    onRetry = {
+                        Log.d(TAG, "Retry triggered")
+                        viewModel.loadExpenses()
+                    },
+                    onSaveExpense = { expenseToSave ->
+                        val isExisting = (uiState as? com.example.myapplication.ui.viewmodel.ExpenseUiState.Success)
+                            ?.expenses?.any { it.id == expenseToSave.id } == true
+
+                        if (isExisting) {
+                            Log.d(TAG, "Updating existing expense via API: ${expenseToSave.id}")
+                            viewModel.updateExpense(
+                                expense = expenseToSave,
+                                onSuccess = {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(getString(R.string.expense_updated))
+                                    }
+                                },
+                                onError = { errorMsg ->
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(errorMsg)
+                                    }
+                                }
+                            )
+                        } else {
+                            Log.d(TAG, "Adding new expense via API: ${expenseToSave.id}")
+                            viewModel.addExpense(
+                                expense = expenseToSave,
+                                onSuccess = {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(getString(R.string.expense_added))
+                                    }
+                                },
+                                onError = { errorMsg ->
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(errorMsg)
+                                    }
+                                }
+                            )
+                        }
+                    },
+                    onDeleteExpense = { expenseToDelete ->
+                        Log.d(TAG, "Deleting expense via API: ${expenseToDelete.id}")
+                        viewModel.deleteExpense(
+                            expense = expenseToDelete,
+                            onSuccess = {
+                                scope.launch {
+                                    val result = snackbarHostState.showSnackbar(
+                                        message = getString(R.string.expense_deleted),
+                                        actionLabel = getString(R.string.undo),
+                                        duration = SnackbarDuration.Short
+                                    )
+                                    if (result == SnackbarResult.ActionPerformed) {
+                                        Log.d(TAG, "Restoring deleted expense (Undo) via API: ${expenseToDelete.id}")
+                                        viewModel.addExpense(expenseToDelete)
+                                    }
+                                }
+                            },
+                            onError = { errorMsg ->
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(errorMsg)
+                                }
+                            }
+                        )
+                    },
                     snackbarHostState = snackbarHostState
                 )
             }

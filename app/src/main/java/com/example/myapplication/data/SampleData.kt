@@ -1,7 +1,6 @@
 package com.example.myapplication.data
 
 import com.example.myapplication.model.Expense
-import java.time.LocalDate
 
 object SampleData {
     val sampleExpenses = listOf(
@@ -10,7 +9,7 @@ object SampleData {
             amount = 180.00,
             currency = "USD",
             category = "Shopping",
-            date = LocalDate.of(2025, 2, 22),
+            createdDate = "2026-07-02T00:00:00Z",
             remark = "New sneakers and jacket"
         ),
         Expense(
@@ -18,7 +17,7 @@ object SampleData {
             amount = 120.50,
             currency = "USD",
             category = "Food & Dining",
-            date = LocalDate.of(2025, 2, 21),
+            createdDate = "2026-07-01T00:00:00Z",
             remark = "Dinner with family at Italian Bistro"
         ),
         Expense(
@@ -26,7 +25,7 @@ object SampleData {
             amount = 85.00,
             currency = "USD",
             category = "Utilities",
-            date = LocalDate.of(2025, 2, 20),
+            createdDate = "2026-06-30T00:00:00Z",
             remark = "Monthly Electricity & Internet bill"
         ),
         Expense(
@@ -34,7 +33,7 @@ object SampleData {
             amount = 55.00,
             currency = "USD",
             category = "Transportation",
-            date = LocalDate.of(2025, 2, 19),
+            createdDate = "2026-06-29T00:00:00Z",
             remark = "Gas station refill"
         ),
         Expense(
@@ -42,40 +41,8 @@ object SampleData {
             amount = 50.00,
             currency = "USD",
             category = "Health & Fitness",
-            date = LocalDate.of(2025, 2, 18),
+            createdDate = "2026-06-28T00:00:00Z",
             remark = "Monthly Gym Membership"
-        ),
-        Expense(
-            id = "6",
-            amount = 45.20,
-            currency = "USD",
-            category = "Food & Dining",
-            date = LocalDate.of(2025, 2, 17),
-            remark = "Weekly supermarket groceries"
-        ),
-        Expense(
-            id = "7",
-            amount = 40.00,
-            currency = "USD",
-            category = "Entertainment",
-            date = LocalDate.of(2025, 2, 16),
-            remark = "Cinema movie tickets & popcorn"
-        ),
-        Expense(
-            id = "8",
-            amount = 35.00,
-            currency = "USD",
-            category = "Transportation",
-            date = LocalDate.of(2025, 2, 15),
-            remark = "Taxi ride to airport"
-        ),
-        Expense(
-            id = "9",
-            amount = 15.00,
-            currency = "USD",
-            category = "Food & Dining",
-            date = LocalDate.of(2025, 2, 14),
-            remark = "Morning coffee & pastry"
         )
     )
 }

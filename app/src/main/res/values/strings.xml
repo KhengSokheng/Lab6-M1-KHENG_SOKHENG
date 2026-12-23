@@ -7,16 +7,30 @@
     <string name="recent_expenses">RECENT EXPENSES</string>
     <string name="no_expenses_yet">No expenses yet</string>
     <string name="add_expense">Add Expense</string>
+    <string name="edit_expense">Edit Expense</string>
+    <string name="new_expense">New Expense</string>
     <string name="delete_expense">Delete</string>
     <string name="undo">Undo</string>
+    <string name="retry">Retry</string>
+    <string name="loading_expenses">Loading expenses…</string>
+    <string name="error_loading">Failed to load expenses</string>
     <string name="expense_deleted">Expense deleted</string>
-    <string name="expense_added">Sample expense added</string>
+    <string name="expense_added">Expense saved</string>
+    <string name="expense_updated">Expense updated</string>
     <string name="expense_restored">Expense restored</string>
     <string name="expenses_count">(%1$d expenses)</string>
     <string name="amount_format">-$%1$.2f</string>
     <string name="currency_amount_format">$%1$.2f</string>
     <string name="category_amount_format">$%1$.2f (%2$.1f%%)</string>
     <string name="currency_khr_amount_format">%1$.0f KHR</string>
+
+    <string name="amount">Amount</string>
+    <string name="category">Category</string>
+    <string name="remark">Remark (optional)</string>
+    <string name="currency">Currency</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="invalid_amount">Please enter a valid amount</string>
 
     <!-- Categories -->
     <string name="category_shopping">Shopping</string>

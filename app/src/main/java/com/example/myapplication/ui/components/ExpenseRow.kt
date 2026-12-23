@@ -1,6 +1,7 @@
 package com.example.myapplication.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,19 +37,21 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Composable D3 Row: Reusable ExpenseRow component taking an Expense parameter and onDelete callback.
- * Displays category, remark, date, amount, and a Delete action button.
+ * Composable D3 Row: Reusable ExpenseRow component taking an Expense parameter,
+ * onDelete callback, and optional onEdit callback when tapped.
  */
 @Composable
 fun ExpenseRow(
     expense: Expense,
     onDeleteExpense: (Expense) -> Unit,
+    onEditExpense: (Expense) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = dimensionResource(id = R.dimen.padding_extra_small)),
+            .padding(vertical = dimensionResource(id = R.dimen.padding_extra_small))
+            .clickable { onEditExpense(expense) },
         shape = RoundedCornerShape(dimensionResource(id = R.dimen.row_corner_radius)),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -124,7 +127,7 @@ fun ExpenseRow(
                 color = MaterialTheme.colorScheme.error
             )
 
-            // Delete Action Button (D5 requirement)
+            // Delete Action Button
             IconButton(
                 onClick = { onDeleteExpense(expense) }
             ) {
@@ -157,7 +160,8 @@ fun ExpenseRowPreview() {
     MyApplicationTheme {
         ExpenseRow(
             expense = SampleData.sampleExpenses.first(),
-            onDeleteExpense = {}
+            onDeleteExpense = {},
+            onEditExpense = {}
         )
     }
 }

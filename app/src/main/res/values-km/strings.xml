@@ -7,16 +7,30 @@
     <string name="recent_expenses">ចំណាយថ្មីៗ</string>
     <string name="no_expenses_yet">មិនទាន់មានការចំណាយនៅឡើយទេ</string>
     <string name="add_expense">បន្ថែមការចំណាយ</string>
+    <string name="edit_expense">កែប្រែការចំណាយ</string>
+    <string name="new_expense">ចំណាយថ្មី</string>
     <string name="delete_expense">លុប</string>
     <string name="undo">ត្រឡប់វិញ</string>
+    <string name="retry">ព្យាយាមម្តងទៀត</string>
+    <string name="loading_expenses">កំពុងទាញយកទិន្នន័យ…</string>
+    <string name="error_loading">ការទាញយកទិន្នន័យបរាជ័យ</string>
     <string name="expense_deleted">បានលុបការចំណាយ</string>
     <string name="expense_added">បានបន្ថែមការចំណាយ</string>
+    <string name="expense_updated">បានធ្វើបច្ចុប្បន្នភាពការចំណាយ</string>
     <string name="expense_restored">បានស្តារការចំណាយឡើងវិញ</string>
     <string name="expenses_count">(%1$d ការចំណាយ)</string>
     <string name="amount_format">-$%1$.2f</string>
     <string name="currency_amount_format">$%1$.2f</string>
     <string name="category_amount_format">$%1$.2f (%2$.1f%%)</string>
     <string name="currency_khr_amount_format">%1$.0f រៀល</string>
+
+    <string name="amount">ចំនួនទឹកប្រាក់</string>
+    <string name="category">ប្រភេទ</string>
+    <string name="remark">ចំណាំ (ជម្រើស)</string>
+    <string name="currency">រូបិយប័ណ្ណ</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="invalid_amount">សូមបញ្ចូលចំនួនទឹកប្រាក់ត្រឹមត្រូវ</string>
 
     <!-- Categories -->
     <string name="category_shopping">ទិញទំនិញ</string>
